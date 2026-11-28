@@ -46,33 +46,33 @@ html, body {
   --pi-accent-border: #d1d5db !important;
   --pi-surface-hover: #efeff0 !important;
 }
-/* ---- your messages: accent bubble, right aligned ---- */
+/* ---- your messages: grey bubble, right edge of the reading column ---- */
 article.msg[data-speaker="user"] {
-  --ui-transcript-bg: #f8e1b6 !important;
-  background: #f8e1b6 !important;
-  margin-left: auto !important;
-  margin-right: 16px !important;
+  --ui-transcript-bg: #ececee !important;
+  background: #ececee !important;
   width: fit-content !important;
-  max-width: min(80%, 42rem) !important;
+  max-width: min(70%, 30rem) !important;
   padding: 10px 16px !important;
   border: 0 !important;
-  border-radius: 16px 16px 6px 16px !important;
+  border-radius: 14px !important;
+  margin-left: auto !important;
+  margin-right: max(16px, (100% - 46rem) / 2) !important;
   font-size: 16px !important;
   line-height: 1.6 !important;
 }
-/* ---- assistant output: neutral bubble, left aligned ---- */
+/* ---- assistant output: plain text, no bubble, centered column ---- */
 article.msg[data-speaker="assistant"] {
-  --ui-transcript-bg: #e9eaeb !important;
-  background: #e9eaeb !important;
-  margin-left: 16px !important;
+  --ui-transcript-bg: #ffffff !important;
+  background: transparent !important;
+  width: auto !important;
+  max-width: min(46rem, 100% - 32px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin-left: auto !important;
   margin-right: auto !important;
-  width: fit-content !important;
-  max-width: min(100%, 58rem) !important;
-  padding: 12px 16px !important;
-  border: 1px solid #e9eaeb !important;
-  border-radius: 16px 16px 16px 6px !important;
   font-size: 16px !important;
-  line-height: 1.6 !important;
+  line-height: 1.65 !important;
 }
 /* breathing room between turns */
 article.msg[data-speaker="user"], article.msg[data-speaker="assistant"] {
@@ -80,7 +80,10 @@ article.msg[data-speaker="user"], article.msg[data-speaker="assistant"] {
   margin-bottom: 8px !important;
 }
 /* event collapse rows: smaller, fainter, do not break the rhythm */
-article.msg.event-group {
+.msg.event-group {
+  max-width: min(46rem, 100% - 32px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   font-size: 12px !important;
   line-height: 1.4 !important;
   opacity: 0.6 !important;
@@ -89,10 +92,52 @@ article.msg.event-group {
   margin-top: 2px !important;
   margin-bottom: 2px !important;
 }
+/* tool / shell blocks: keep them inside the reading column */
+article.msg.tool-execution-shell, article.msg.ask-user-record-shell {
+  max-width: 46rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
 /* tool / system blocks stay plain */
 article.msg.event-group, article.msg.tool, article.msg.system,
 article.msg.tool-execution-shell, article.msg.ask-user-record-shell {
   border-radius: 0 !important;
+}
+
+/* ---- 对话区只留你我消息：事件组 / 工具输出 / 活动条 全部隐藏 ---- */
+.chat > *:not([data-speaker="user"]):not([data-speaker="assistant"]) {
+  display: none !important;
+}
+/* 输入框上方的"正在运行工具 / 实时事件"活动区 */
+.activity-region,
+.session-activity,
+.queued-messages {
+  display: none !important;
+}
+
+/* ---- hide the notification tray (memory auto-review spam etc.) ---- */
+notification-area,
+notification-area .notification-tray,
+notification-area .notification-list {
+  display: none !important;
+}
+/* 顶部补一点内边距，免得第一条消息贴边被裁掉 */
+.chat {
+  padding-top: 14px !important;
+  padding-bottom: 8px !important;
+}
+
+/* 加载瞬间：凡不是短文案的 placeholder 先藏住，等脚本改写后再显示 */
+span.prompt-placeholder:not([data-placeholder="给 Pi 发消息…"]) {
+  visibility: hidden !important;
+}
+
+/* ---- composer: same centered column as the transcript ---- */
+.composer-boundary, .chat-composer {
+  max-width: min(46rem, 100% - 32px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
 }
 
 /* ---- left sidebar + top tabs: gray, no more purple ---- */
@@ -142,7 +187,7 @@ section > h2.ui-toolbar, .list-body > .subheading {
 """
 
 SCRIPT = """<script id="%s">
-/* pi-web-bubble-injector (pi-web-theme/apply.py, 2026-11-19):
+/* pi-web-bubble-injector (pi-web-theme/apply.py, 2026-11-29):
    pi-web's UI lives in shadow DOM, so document-level CSS cannot reach it.
    Append the bubble rules into every open shadow root instead.
    Re-apply after pi-web upgrades: python3 /root/pi-web-theme/apply.py */
@@ -175,9 +220,47 @@ SCRIPT = """<script id="%s">
       }
     } catch (e) {}
   }
+  /* composer placeholder: keep only "给 Pi 发消息…" */
+  var SHORT_PLACEHOLDER = '\u7ed9 Pi \u53d1\u6d88\u606f\u2026';
+  function shortenPlaceholder(root) {
+    try {
+      if (!root || !root.querySelectorAll) return;
+      var sp = root.querySelectorAll('span.prompt-placeholder');
+      for (var i = 0; i < sp.length; i++) {
+        /* 只改属性：CodeMirror 用 attr() 渲染，同时写 textContent 会显示两遍 */
+        if (sp[i].getAttribute('data-placeholder') !== SHORT_PLACEHOLDER) {
+          sp[i].setAttribute('data-placeholder', SHORT_PLACEHOLDER);
+        }
+        if ((sp[i].textContent || '').trim() !== '') {
+          sp[i].textContent = '';
+        }
+      }
+      var cm = root.querySelectorAll('[aria-placeholder]');
+      for (var j = 0; j < cm.length; j++) {
+        if (cm[j].getAttribute('aria-placeholder') !== SHORT_PLACEHOLDER) {
+          cm[j].setAttribute('aria-placeholder', SHORT_PLACEHOLDER);
+        }
+      }
+    } catch (e) {}
+  }
+  /* shadow root 一创建就处理：CSS 在首次绘制前就位，避免长 placeholder 闪现 */
+  try {
+    var nativeAttach = Element.prototype.attachShadow;
+    if (nativeAttach && !nativeAttach.__pwbWrapped) {
+      var wrapped = function (init) {
+        var r = nativeAttach.call(this, init);
+        try { inject(r); rebrand(r); shortenPlaceholder(r); } catch (e) {}
+        return r;
+      };
+      wrapped.__pwbWrapped = true;
+      Element.prototype.attachShadow = wrapped;
+    }
+  } catch (e) {}
+
   function scanRoot(root) {
     inject(root);
     rebrand(root);
+    shortenPlaceholder(root);
     var els = root.querySelectorAll('*');
     for (var i = 0; i < els.length; i++) {
       var sr = els[i].shadowRoot;
@@ -189,6 +272,8 @@ SCRIPT = """<script id="%s">
      navigation) need re-injection, and document-level MutationObserver cannot
      see inside shadow roots, so the interval must not stop after 60s. */
   setInterval(scan, 1000);
+  var fast = 0;
+  var fastTimer = setInterval(function () { scan(); if (++fast > 40) clearInterval(fastTimer); }, 150);
   var pending = false;
   new MutationObserver(function () {
     if (pending) return;

@@ -53,7 +53,7 @@ else
 fi
 
 # ---------- 2. 气泡主题 ----------
-step "2/5 气泡主题（黄气泡 / 灰气泡 / 白底 / 侧栏灰 / FCCP）"
+step "2/5 气泡主题（灰气泡 / 纯文本助手 / 白底 / 侧栏灰 / FCCP）"
 mkdir -p "$THEME_DIR"
 cp "$REPO_DIR/theme/apply.py" "$THEME_DIR/apply.py"
 if python3 "$THEME_DIR/apply.py"; then
@@ -70,6 +70,7 @@ fi
 step "3/5 Win7 补丁（AbortSignal.any polyfill，Edge 109）"
 mkdir -p "$POLYFILL_DIR"
 cp "$REPO_DIR/polyfill/apply.py" "$POLYFILL_DIR/apply.py"
+cp "$REPO_DIR/reapply-all.sh" "$POLYFILL_DIR/reapply-all.sh" && chmod +x "$POLYFILL_DIR/reapply-all.sh"
 if python3 "$POLYFILL_DIR/apply.py"; then
   ok "Win7 补丁已处理"
 else

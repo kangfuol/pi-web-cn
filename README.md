@@ -1,6 +1,6 @@
 # pi-web 个人定制包（简体中文汉化 + 气泡主题 + 旧浏览器补丁）
 
-当前版本：**2026.11.19**（版本号按日期定，对应 pi-web 1.202611.5）
+当前版本：**2026.11.29**（版本号按日期定，对应 pi-web 1.202611.5）
 
 PI WEB（Pi Coding Agent 的 Web 界面）的个人定制合集，只为自己用：简体中文语言包、对话气泡主题、旧浏览器补丁、顶栏品牌改名，升级后一条命令全部恢复。
 
@@ -9,7 +9,7 @@ English: a personal pi-web customization bundle — Simplified Chinese language 
 ## 包含什么
 
 - **汉化插件**（`catalogs.js`、`pi-web-plugin.js`、`zh-catalogs.json`、`package.json`）：71 个命名空间，1829 条界面字符串，全部译自 pi-web **1.202611.5** 的英文原串。官方 pi-web 只自带西班牙语和瑞典语语言包，这个包补上简体中文。
-- **气泡主题**（`theme/apply.py`）：服务端注入脚本。用户气泡靠右淡黄 `#f8e1b6`、Pi 气泡靠左浅灰 `#e9eaeb`、聊天区白底 `#ffffff`；左侧栏浅灰 `#f6f6f7`、选中行 `#e9eaeb`、悬停 `#efeff0`；顶栏品牌 `PI-WEB` 改成 `FCCP`、标签页标题改成 `FCCP`。任何电脑打开都有效，不用装浏览器扩展。
+- **气泡主题**（`theme/apply.py`）：服务端注入脚本。用户气泡靠右浅灰 `#ececee`、助手纯文本无气泡（居中 46rem 栏）、聊天区白底 `#ffffff`；事件组 / 工具输出 / 活动条 / 通知托盘全部隐藏，输入框居中同栏，输入提示只留“给 Pi 发消息…”；左侧栏浅灰 `#f6f6f7`、选中行 `#e9eaeb`、悬停 `#efeff0`；顶栏品牌 `PI-WEB` 改成 `FCCP`、标签页标题改成 `FCCP`。任何电脑打开都有效，不用装浏览器扩展。
 - **旧浏览器补丁**（`polyfill/apply.py`）：`AbortSignal.any` polyfill。Edge 109（Win7 最后一个 Edge 版本）没有 `AbortSignal.any`，点会话会报错选不上，加了这个补丁才能用；现代浏览器上自动跳过，没影响。
 - **一键恢复脚本**（`restore.sh`）：升级后恢复上面全部定制，见下。
 
@@ -21,7 +21,7 @@ pi-web 升级（`npm i -g @jmfederico/pi-web`）会覆盖 `dist/client/index.htm
 cd /root/pi-web-cn && bash restore.sh
 ```
 
-恢复脚本依次做：① 检查汉化插件在不在（缺了就从本仓库重装）；② 重跑主题 `theme/apply.py`；③ 重跑补丁 `polyfill/apply.py`；④ 确保 `~/.config/pi-web/config.json` 里品牌是 `FCCP`、汉化启用；⑤ 重启 pi-web 和 sessiond 并验证（注入器在、补丁在、标题是 FCCP、8504 可达）。每步都输出 `[OK]` / `[FAIL]`，脚本幂等，可重复跑。
+恢复脚本依次做：① 检查汉化插件在不在（缺了就从本仓库重装）；② 重跑主题 `theme/apply.py`；③ 重跑补丁 `polyfill/apply.py`，并把 `reapply-all.sh` 部署到服务器上；④ 确保 `~/.config/pi-web/config.json` 里品牌是 `FCCP`、汉化启用；⑤ 重启 pi-web 和 sessiond 并验证（注入器在、补丁在、标题是 FCCP、8504 可达）。每步都输出 `[OK]` / `[FAIL]`，脚本幂等，可重复跑。只想单独重打主题和补丁、不重启服务时，直接跑 `/root/pi-web-polyfill/reapply-all.sh`。
 
 ## 汉化插件安装（首次）
 
@@ -66,6 +66,7 @@ pi-web 升级后新增或改名的字符串会回退显示英文，不会报错�
 - `package.json` — 插件清单（id：`language-chinese`）
 - `theme/apply.py` — 气泡主题注入脚本（服务端注入 index.html，升级后需重跑，见 `restore.sh`）
 - `polyfill/apply.py` — Win7 补丁注入脚本（同上）
+- `reapply-all.sh` — 只重打主题和补丁的快速脚本（不重启服务）
 - `restore.sh` — 升级后一键恢复脚本（汉化检查 + 主题 + 补丁 + FCCP 配置 + 重启验证）
 
 ## License
