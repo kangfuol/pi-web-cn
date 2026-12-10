@@ -1,6 +1,6 @@
 {
   "name": "@pi-web/language-chinese-plugin",
-  "version": "2026.11.29",
+  "version": "2026.12.10",
   "private": true,
   "piWeb": {
     "plugins": [

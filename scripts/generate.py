@@ -12,7 +12,7 @@ Writes (repo root):
   pi-web-plugin.js        registers one catalog per namespace, locale zh-CN
 
 Namespace order and source comments come from namespaces.json, which mirrors
-the bundled Swedish pack's catalog order for pi-web 1.202611.2. When pi-web
+the bundled Swedish pack's catalog order for pi-web 1.202612.1. When pi-web
 adds or renames strings, update zh-catalogs.json first (translate the new keys,
 keeping every ICU placeholder/tag exactly as in the English source), then run
 this script.

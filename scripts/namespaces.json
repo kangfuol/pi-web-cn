@@ -92,6 +92,10 @@
     "source": "src/client/src/components/sessionNavigation.messages.ts"
   },
   {
+    "id": "core.sessionRename",
+    "source": "src/client/src/components/sessionRename.messages.ts"
+  },
+  {
     "id": "core.sessionNotifications",
     "source": "src/client/src/components/sessionNotifications.messages.ts"
   },

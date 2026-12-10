@@ -1,6 +1,6 @@
 # pi-web 个人定制包（简体中文汉化 + 气泡主题 + 旧浏览器补丁）
 
-当前版本：**2026.11.29**（版本号按日期定，对应 pi-web 1.202611.6；1.202611.6 相对 1.202611.5 只改了两条已有字符串的英文措辞，无新增 key）
+当前版本：**2026.12.10**（版本号按日期定，对应 pi-web 1.202612.1；1.202612.1 相对 1.202611.6 新增会话重命名、项目设置和重做的工作树对话框，共 74 条新 key、8 条删除、5 条改措辞）
 
 PI WEB（Pi Coding Agent 的 Web 界面）的个人定制合集，只为自己用：简体中文语言包、对话气泡主题、旧浏览器补丁、顶栏品牌改名，升级后一条命令全部恢复。
 
@@ -8,7 +8,7 @@ English: a personal pi-web customization bundle — Simplified Chinese language 
 
 ## 包含什么
 
-- **汉化插件**（`catalogs.js`、`pi-web-plugin.js`、`zh-catalogs.json`、`package.json`）：71 个命名空间，1829 条界面字符串，全部译自 pi-web **1.202611.6** 的英文原串。官方 pi-web 只自带西班牙语和瑞典语语言包，这个包补上简体中文。
+- **汉化插件**（`catalogs.js`、`pi-web-plugin.js`、`zh-catalogs.json`、`package.json`）：72 个命名空间，1895 条界面字符串，全部译自 pi-web **1.202612.1** 的英文原串。官方 pi-web 只自带西班牙语和瑞典语语言包，这个包补上简体中文。
 - **气泡主题**（`theme/apply.py`）：服务端注入脚本。用户气泡靠右浅灰 `#ececee`、助手纯文本无气泡（居中 46rem 栏）、聊天区白底 `#ffffff`；事件组 / 工具输出 / 活动条 / 通知托盘全部隐藏，输入框居中同栏，输入提示只留“给 Pi 发消息…”；左侧栏浅灰 `#f6f6f7`、选中行 `#e9eaeb`、悬停 `#efeff0`；顶栏品牌 `PI-WEB` 改成 `FCCP`、标签页标题改成 `FCCP`。任何电脑打开都有效，不用装浏览器扩展。
 - **旧浏览器补丁**（`polyfill/apply.py`）：`AbortSignal.any` polyfill。Edge 109（Win7 最后一个 Edge 版本）没有 `AbortSignal.any`，点会话会报错选不上，加了这个补丁才能用；现代浏览器上自动跳过，没影响。
 - **一键恢复脚本**（`restore.sh`）：升级后恢复上面全部定制，见下。

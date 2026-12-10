@@ -24,6 +24,7 @@ const namespaces = [
     "core.runtimeActivity",
     "core.sessionCleanup",
     "core.sessionNavigation",
+    "core.sessionRename",
     "core.sessionNotifications",
     "core.sessionTree",
     "core.settingsFeedback",
