@@ -167,7 +167,8 @@ const catalogs = {
         "skipped": "问题已跳过",
         "superseded": "已取代",
         "supersededSummary": "一组新的问题已替换此问题集。下面显示的草稿答案尚未发送给模型。",
-        "unanswered": "未回答"
+        "unanswered": "未回答",
+        "originalQuestions": "原始问题"
     },
     // src/client/src/components/auth.messages.ts
     "core.auth": {
