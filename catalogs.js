@@ -61,7 +61,9 @@ const catalogs = {
         "resetNavigationDescription": "将导航面板恢复为默认宽度",
         "resetNavigationTitle": "重置导航面板大小",
         "resetWorkspaceDescription": "将工作区面板恢复为默认宽度",
-        "resetWorkspaceTitle": "重置工作区面板大小"
+        "resetWorkspaceTitle": "重置工作区面板大小",
+        "focusTabsTitle": "聚焦标签页",
+        "focusTabsDescription": "用左右方向键在标签页之间移动，按回车打开"
     },
     // src/client/src/components/appShell/appShell.messages.ts
     "core.appShell": {
@@ -578,7 +580,8 @@ const catalogs = {
         "retryProjectSettings": "重试",
         "saveProjectSettings": "保存更改",
         "savingProjectSettings": "保存中…",
-        "saveProjectSettingsFailed": "无法保存项目设置：{error}"
+        "saveProjectSettingsFailed": "无法保存项目设置：{error}",
+        "copyDetailFailed": "无法复制到剪贴板，请重试。"
     },
     // src/client/src/components/promptEditor.messages.ts
     "core.promptEditor": {
@@ -1231,7 +1234,7 @@ const catalogs = {
         "configHelp": "快捷键替代保存在 <code>shortcuts</code> 下。值为 <code>null</code> 时会禁用该操作快捷键。",
         "conflict": "冲突：优先于 {count, plural, one {# 个操作} other {# 个操作}}：{names}{more, plural, =0 {} other {，另外 +# 个}}",
         "defaultShortcut": "默认：<key>{shortcut}</key>",
-        "description": "输入或录制快捷键，然后保存每个操作。<code>mod</code> 在 Mac 上表示 ⌘，在其他系统上表示 Ctrl。可以尝试 <code>mod+k</code> 或 <code>g p</code> 这样的序列。",
+        "description": "输入或录制快捷键，然后保存每个操作。<code>mod</code> 在 Mac 上表示 ⌘，在其他系统上表示 Ctrl。可以尝试 <code>w s</code> 这样的序列。",
         "details": "快捷键详细信息",
         "disable": "禁用快捷键",
         "disableFor": "禁用 {title} 的快捷键",
@@ -1272,7 +1275,16 @@ const catalogs = {
         "unassigned": "未分配",
         "unavailable": "快捷键设置不可用。请刷新快捷键重试。",
         "unknown": "未知",
-        "unsupportedKey": "不支持的快捷键按键：{value}"
+        "unsupportedKey": "不支持的快捷键按键：{value}",
+        "hintHeading": "按下引导键时",
+        "contextualHints": "在控件上显示快捷键",
+        "shortcutPanel": "显示快捷键面板",
+        "leader": "引导键",
+        "leaderHelp": "选择一个键或组合键，替换已保存序列开头的 {key}。单键快捷键和未保存的修改不受影响。",
+        "leaderInvalid": "请输入一个键或组合键，例如 w 或 g。",
+        "leaderPreview": "{count, plural, =0 {不会修改任何快捷键。} one {将修改 # 个快捷键} other {将修改 # 个快捷键}}",
+        "applyLeader": "应用引导键",
+        "resetLeader": "预览默认值（{key}）"
     },
     // src/client/src/components/settings/settingsTheme.messages.ts
     "core.settingsTheme": {
@@ -1491,7 +1503,11 @@ const catalogs = {
         "session_delete_title": "删除新建会话",
         "session_delete_description": "删除所选的临时新建会话",
         "session_stop_title": "停止当前工作",
-        "selectMcpSession": "选择一个会话以验证 MCP 服务器。"
+        "selectMcpSession": "选择一个会话以验证 MCP 服务器。",
+        "session_archiveWithDescendants_title": "连同子会话一起归档",
+        "session_archiveWithDescendants_description": "归档所选会话和它的全部子会话",
+        "session_restore_title": "恢复已归档会话",
+        "session_restore_description": "将所选的已归档会话放回当前会话列表"
     },
     // src/client/src/plugins/core/messageActions.messages.ts
     "core.messageActions": {
@@ -2071,7 +2087,9 @@ const catalogs = {
         "machine": "复制机器 ID",
         "project": "复制项目 ID",
         "session": "复制会话 ID",
-        "workspace": "复制工作区 ID"
+        "workspace": "复制工作区 ID",
+        "workspacePath": "复制工作区路径",
+        "sessionLink": "复制会话链接"
     },
     // src/client/src/components/SessionNoticesPanel.messages.ts
     "core.notices": {
